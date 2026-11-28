@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import rawSongs from './data/songs.json';
 import { Song, ViewMode } from './types';
 import { Navbar } from './components/Navbar';
@@ -10,7 +10,7 @@ import { TermsPage } from './components/TermsPage';
 import { NotFoundPage } from './components/NotFoundPage';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
-import { runViewTransition } from './utils/transitions';
+import { runViewTransition, TransitionDirection } from './utils/transitions';
 import { initAnalytics, trackPageView, trackEvent } from './utils/analytics';
 
 const songs: Song[] = rawSongs as Song[];
@@ -198,42 +198,63 @@ export function App() {
     }
   };
 
+  const directoryScrollYRef = useRef<number>(0);
+
   // Browser back/forward handling with Barba-style transition
   useEffect(() => {
     const handlePopState = () => {
+      const next = parseLocationRoute(window.location.pathname, window.location.hash);
       runViewTransition(() => {
-        setRoute(parseLocationRoute(window.location.pathname, window.location.hash));
-      });
+        setRoute(next);
+      }, next.view === 'home' ? 'back' : 'none');
+      if (next.view === 'home') {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: directoryScrollYRef.current, behavior: 'auto' });
+        });
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigateTo = useCallback((path: string, nextRoute: AppRoute) => {
-    runViewTransition(() => {
-      setRoute(nextRoute);
-      if (window.location.pathname !== path) {
-        window.history.pushState({}, '', path);
+  const navigateTo = useCallback(
+    (path: string, nextRoute: AppRoute, direction: TransitionDirection = 'none') => {
+      if (route.view === 'home' && nextRoute.view !== 'home') {
+        directoryScrollYRef.current = window.scrollY;
       }
-      window.scrollTo({ top: 0 });
-    });
-  }, []);
+
+      runViewTransition(() => {
+        setRoute(nextRoute);
+        if (window.location.pathname !== path) {
+          window.history.pushState({}, '', path);
+        }
+        if (nextRoute.view === 'home') {
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: directoryScrollYRef.current, behavior: 'auto' });
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }, direction);
+    },
+    [route.view]
+  );
 
   const handleSelectSong = useCallback(
-    (song: Song) => {
+    (song: Song, direction: TransitionDirection = 'forward') => {
       setLastSongId(song.id);
       try {
         localStorage.setItem('carol_last_song_id', String(song.id));
       } catch {
         // Ignore storage errors
       }
-      navigateTo(`/song/${song.id}`, { view: 'song', song });
+      navigateTo(`/song/${song.id}`, { view: 'song', song }, direction);
     },
     [navigateTo]
   );
 
   const handleBackHome = useCallback(() => {
-    navigateTo('/', { view: 'home' });
+    navigateTo('/', { view: 'home' }, 'back');
   }, [navigateTo]);
 
   // Toggle favorite
@@ -322,13 +343,13 @@ export function App() {
   const handleNextSong = useMemo(() => {
     if (currentSongIndex < 0 || currentSongIndex >= songs.length - 1) return undefined;
     const nextSong = songs[currentSongIndex + 1];
-    return () => handleSelectSong(nextSong);
+    return () => handleSelectSong(nextSong, 'forward');
   }, [currentSongIndex, handleSelectSong]);
 
   const handlePrevSong = useMemo(() => {
     if (currentSongIndex <= 0) return undefined;
     const prevSong = songs[currentSongIndex - 1];
-    return () => handleSelectSong(prevSong);
+    return () => handleSelectSong(prevSong, 'back');
   }, [currentSongIndex, handleSelectSong]);
 
   return (

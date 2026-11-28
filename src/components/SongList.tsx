@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Search, X, Music, Play, RotateCcw } from 'lucide-react';
 import { Song } from '../types';
 import { SongCard } from './SongCard';
+
+// #20 Trim repeated animations: stagger visible rows only on initial directory mount
+let initialStaggerDone = false;
 
 interface SongListProps {
   songs: Song[];
@@ -28,6 +31,12 @@ export const SongList: React.FC<SongListProps> = ({
   showFavoritesOnly,
   onResetFilters,
 }) => {
+  const shouldStagger = !initialStaggerDone;
+
+  useEffect(() => {
+    initialStaggerDone = true;
+  }, []);
+
   const handleSearchInput = (raw: string) => {
     const sanitized = raw.replace(/[\u0000-\u001F\u007F]/g, '').slice(0, 80);
     onSearchChange(sanitized);
@@ -39,12 +48,12 @@ export const SongList: React.FC<SongListProps> = ({
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-8 pt-3 w-full flex-1">
       {/* One Clear Call to Action — Resume Last Carol or Start Singing */}
       {ctaSong && !searchQuery && (
-        <div className="mb-4 p-4 sm:p-5 rounded-2xl spotlight-active flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="mb-4 p-4 sm:p-5 rounded-2xl spotlight-active flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-heading-enter">
           <div className="min-w-0">
             <p className="text-[11px] uppercase tracking-wider font-semibold text-[#E2B867] font-sans">
               {lastSong ? `Resume Carol #${lastSong.id}` : 'Ready for Carol Rounds'}
             </p>
-            <h2 className="text-sm sm:text-base font-semibold text-white truncate mt-0.5">
+            <h2 className="text-sm sm:text-base font-semibold text-white line-clamp-2 leading-snug mt-0.5">
               {lastSong ? `${lastSong.titleTamil} · ${lastSong.titleEnglish}` : 'Tamil & English Offline Songbook'}
             </h2>
           </div>
@@ -116,7 +125,7 @@ export const SongList: React.FC<SongListProps> = ({
         </div>
       </div>
 
-      {/* Results Header Count (WCAG AA Contrast) */}
+      {/* Results Header Count */}
       <div className="flex items-center justify-between text-xs text-slate-300 py-2 font-sans tabular-numbers">
         <span>
           {showFavoritesOnly ? 'Starred Carols' : 'All Carols'} ({songs.length})
@@ -126,17 +135,26 @@ export const SongList: React.FC<SongListProps> = ({
         )}
       </div>
 
-      {/* Song Cards List */}
+      {/* Song Cards List (#7 Stagger first 7 visible rows once) */}
       {songs.length > 0 ? (
         <div className="space-y-3 mt-1">
-          {songs.map((song) => (
-            <SongCard
+          {songs.map((song, idx) => (
+            <div
               key={song.id}
-              song={song}
-              isFavorite={favorites.includes(song.id)}
-              onToggleFavorite={onToggleFavorite}
-              onSelect={onSelectSong}
-            />
+              className={shouldStagger && idx < 7 ? 'animate-row-stagger' : undefined}
+              style={
+                shouldStagger && idx < 7
+                  ? ({ '--row-idx': idx } as React.CSSProperties)
+                  : undefined
+              }
+            >
+              <SongCard
+                song={song}
+                isFavorite={favorites.includes(song.id)}
+                onToggleFavorite={onToggleFavorite}
+                onSelect={onSelectSong}
+              />
+            </div>
           ))}
         </div>
       ) : (

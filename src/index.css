@@ -81,22 +81,86 @@ body {
   transform: scale(0.99) translateY(0);
 }
 
-/* Reduced Motion Guard (Impeccable & Taste-Skill) */
+/* Reduced Motion Guard (Impeccable & Taste-Skill #19) */
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .btn-press,
-  .card-lift {
+  .card-lift,
+  .animate-heading-enter,
+  .animate-content-enter,
+  .animate-dock-enter,
+  .animate-row-stagger,
+  .animate-pulse-once {
     animation: none !important;
     transition: none !important;
     transform: none !important;
   }
   ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-new(root),
+  ::view-transition-group(sacred-medallion) {
     animation: none !important;
   }
 }
 
-/* Barba-inspired fluid View Transitions API lifecycle */
+/* #5 Animate from headings -> content */
+@keyframes headingSettle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-heading-enter {
+  animation: headingSettle 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-content-enter {
+  animation: headingSettle 200ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+/* #8 Reveal Floating Pill Dock from bottom edge */
+@keyframes dockRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dock-enter {
+  animation: dockRise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* #7 & #20 Stagger visible rows once */
+.animate-row-stagger {
+  animation: headingSettle 180ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--row-idx, 0) * 25ms) both;
+}
+
+/* #10 Pulse once (one-shot subtle gold cue) */
+@keyframes pulseOnce {
+  0% {
+    box-shadow: 0 0 0 0 rgba(226, 184, 103, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(226, 184, 103, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(226, 184, 103, 0);
+  }
+}
+
+.animate-pulse-once {
+  animation: pulseOnce 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+}
+
+/* Barba-inspired fluid View Transitions API lifecycle (#3, #4, #8, #11, #12) */
 @keyframes vtFadeOut {
   from {
     opacity: 1;
@@ -119,12 +183,53 @@ body {
   }
 }
 
+@keyframes vtSlideOutLeft {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-14px); }
+}
+
+@keyframes vtSlideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes vtSlideOutRight {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(14px); }
+}
+
+@keyframes vtSlideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 ::view-transition-old(root) {
-  animation: 150ms cubic-bezier(0.22, 1, 0.36, 1) both vtFadeOut;
+  animation: 130ms cubic-bezier(0.22, 1, 0.36, 1) both vtFadeOut;
 }
 
 ::view-transition-new(root) {
-  animation: 220ms cubic-bezier(0.22, 1, 0.36, 1) both vtFadeIn;
+  animation: 200ms cubic-bezier(0.22, 1, 0.36, 1) both vtFadeIn;
+}
+
+html[data-vt-dir="forward"]::view-transition-old(root) {
+  animation: 130ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideOutLeft;
+}
+
+html[data-vt-dir="forward"]::view-transition-new(root) {
+  animation: 200ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideInRight;
+}
+
+html[data-vt-dir="back"]::view-transition-old(root) {
+  animation: 130ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideOutRight;
+}
+
+html[data-vt-dir="back"]::view-transition-new(root) {
+  animation: 200ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideInLeft;
+}
+
+::view-transition-group(sacred-medallion) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Custom scrollbar */

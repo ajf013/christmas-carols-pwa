@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface CookieConsentProps {
   isOpen: boolean;
@@ -13,13 +13,35 @@ export const CookieConsent: React.FC<CookieConsentProps> = ({
   onEssentialOnly,
   onOpenPrivacy,
 }) => {
-  if (!isOpen) return null;
+  const [mounted, setMounted] = useState(isOpen);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setMounted(true);
+      const id = requestAnimationFrame(() => {
+        requestAnimationFrame(() => setVisible(true));
+      });
+      return () => cancelAnimationFrame(id);
+    } else if (mounted) {
+      setVisible(false);
+      // #4 Shortened 120ms exit
+      const timer = setTimeout(() => setMounted(false), 120);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen, mounted]);
+
+  if (!mounted) return null;
 
   return (
     <aside
       role="dialog"
       aria-label="Storage and cookie preferences"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-40 p-4 rounded-2xl bg-[#111827]/95 backdrop-blur-md border border-[#D4AF37]/30 shadow-[0_12px_40px_rgba(0,0,0,0.75)] font-sans page-enter"
+      className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-40 p-4 rounded-2xl bg-[#0E131F]/95 backdrop-blur-md border border-[#D4AF37]/30 shadow-[0_12px_40px_rgba(0,0,0,0.75)] font-sans transition-all ease-out ${
+        visible
+          ? 'opacity-100 translate-y-0 duration-200'
+          : 'opacity-0 translate-y-3 duration-120 pointer-events-none'
+      }`}
     >
       <p className="text-xs text-slate-200 leading-relaxed">
         Uses essential local storage for favorites &amp; offline caching, plus optional cookieless
