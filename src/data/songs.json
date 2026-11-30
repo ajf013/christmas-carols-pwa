@@ -366,6 +366,108 @@
   },
   {
     "id": 3,
+    "titleTamil": "ஆர்ப்பரிப்போம் இன் நன்னாளில்",
+    "titleEnglish": "Aarpparippom In Nannaalil",
+    "category": "Joy / மகிழ்ச்சி",
+    "preview": "ஆர்ப்பரிப்போம் இன் நன்னாளில் கிறிஸ்தேசு ஜனித்ததால் வின் மன்னோரும்...",
+    "sections": [
+      {
+        "type": "chorus",
+        "label": "பல்லவி (Chorus)",
+        "lines": [
+          {
+            "tamil": "ஆர்ப்பரிப்போம் இன் நன்னாளில் கிறிஸ்தேசு ஜனித்ததால்",
+            "english": "Aarpparippom in nannaalil Kiristhesu janiththathaal",
+            "repeat": 1
+          },
+          {
+            "tamil": "வின் மன்னோரும் எவ்வான்மாவும் என்றென்றும் பாடிடவே",
+            "english": "Vin mannorum evvaanmaavum endrendrum paadidave",
+            "repeat": 1
+          },
+          {
+            "tamil": "என்றென்றும் பாடிடவே",
+            "english": "Endrendrum paadidave",
+            "repeat": 1
+          },
+          {
+            "tamil": "என்றென்றும் என்றென்றும் பாடிடவே",
+            "english": "Endrendrum endrendrum paadidave",
+            "repeat": 1
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "label": "சரணம் 1 (Verse 1)",
+        "lines": [
+          {
+            "tamil": "ஆர்ப்பரிப்போம் இன் நன்னாளில்",
+            "english": "Aarpparippom in nannaalil",
+            "repeat": 1
+          },
+          {
+            "tamil": "நம் மீட்பர் ஜனித்ததால்",
+            "english": "Nam Meetpar janiththathaal",
+            "repeat": 1
+          },
+          {
+            "tamil": "வான் பூமியும் சிருஷ்டிகளும்",
+            "english": "Vaan bhoomiyum sirushtigalum",
+            "repeat": 1
+          },
+          {
+            "tamil": "என்றென்றும் போற்றிடிடவே",
+            "english": "Endrendrum potrididave",
+            "repeat": 1
+          },
+          {
+            "tamil": "என்றென்றும் போற்றிடிடவே",
+            "english": "Endrendrum potrididave",
+            "repeat": 1
+          },
+          {
+            "tamil": "என்றென்றும் என்றென்றும் போற்றிடிடவே",
+            "english": "Endrendrum endrendrum potrididave",
+            "repeat": 1
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "label": "சரணம் 2 (Verse 2)",
+        "lines": [
+          {
+            "tamil": "உன்னதத்தில் மகிமையும்",
+            "english": "Unnathaththil magimaiyum",
+            "repeat": 1
+          },
+          {
+            "tamil": "பூமியில் சமாதானமும்",
+            "english": "Bhoomiyil samaadhaanamum",
+            "repeat": 1
+          },
+          {
+            "tamil": "மனிதர் மேல் அன்பும் நிலைத்து நிற்கவும் நம் மீட்பர் ஜென்மித்தார்",
+            "english": "Manidhar mel anbum nilaiththu nirkavum nam Meetpar jenmiththaar",
+            "repeat": 1
+          },
+          {
+            "tamil": "நம் மீட்பர் ஜென்மித்தார்",
+            "english": "Nam Meetpar jenmiththaar",
+            "repeat": 1
+          },
+          {
+            "tamil": "நம் மீட்பர் இயேசு ஜென்மித்தார்",
+            "english": "Nam Meetpar Yesu jenmiththaar",
+            "repeat": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
     "titleTamil": "ஆரிராரிரோ என் கண்ணே நீ தூங்கு",
     "titleEnglish": "Aarirariro En Kanne Nee Thoongu",
     "category": "Lullaby / தாலாட்டு",
@@ -457,7 +559,7 @@
     ]
   },
   {
-    "id": 4,
+    "id": 5,
     "titleTamil": "ஒடுக்கப்பட்ட மக்களுக்கு உரிமை வாழ்வு",
     "titleEnglish": "Odukkappatta Makkalukku Urimai Vaazhvu",
     "category": "Liberation / வாழ்வு",
@@ -634,7 +736,7 @@
     ]
   },
   {
-    "id": 5,
+    "id": 6,
     "titleTamil": "கிழக்கு திசையிலே அந்த சிவந்த வானத்திலே",
     "titleEnglish": "Kizhakku Thisaiyile Andha Sivandha Vaanathile",
     "category": "Star & Kings / சாஸ்திரிகள்",
@@ -791,7 +893,7 @@
     ]
   },
   {
-    "id": 6,
+    "id": 7,
     "titleTamil": "குளிர் கால காற்றே கொஞ்சம் மெதுவாக வா",
     "titleEnglish": "Kulir Kaala Kaatre Konjam Medhuvaaga Vaa",
     "category": "Winter Carol / பனி இரவு",
@@ -1008,7 +1110,7 @@
     ]
   },
   {
-    "id": 7,
+    "id": 8,
     "titleTamil": "சர்க்கரை முத்தே சந்தன பொட்டே",
     "titleEnglish": "Sarkarai Muththe Sandhana Potte",
     "category": "Lullaby / தாலாட்டு",
@@ -1179,153 +1281,6 @@
             "tamil": "ஆரிராரிரோ ஆரிராரிரோ",
             "english": "Aarirariro Aarirariro",
             "repeat": 2
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "titleTamil": "சாமி நம்ம சாமி சாமி இயேசு சாமி",
-    "titleEnglish": "Saami Namma Saami Saami Yesu Saami",
-    "category": "Celebration / கொண்டாட்டம்",
-    "preview": "சாமி பொதுவான சாமி இயேசு சாமி பொதுவான சாமி - ஏழ எளியவர்க்கும் செல்வமுள்ள செல்வந்தர்க்கும்",
-    "sections": [
-      {
-        "type": "chorus",
-        "label": "பல்லவி (Chorus)",
-        "lines": [
-          {
-            "tamil": "சாமி பொதுவான சாமி இயேசு சாமி பொதுவான சாமி",
-            "english": "Saami podhuvaana saami Yesu saami podhuvaana saami",
-            "repeat": 1
-          },
-          {
-            "tamil": "ஏழ எளியவர்க்கும் செல்வமுள்ள செல்வந்தர்க்கும்",
-            "english": "Aezha eliyavarkkum selvamulla selvandharkkum",
-            "repeat": 1
-          },
-          {
-            "tamil": "வேண்டியத தருவதற்கும் வேண்டாதத எடுப்பதற்கும்",
-            "english": "Vaendiyatha tharuvatharkum vaendaathatha eduppatharkum",
-            "repeat": 1
-          },
-          {
-            "tamil": "சாமி பொதுவான சாமி இயேசு சாமி பொதுவான சாமி",
-            "english": "Saami podhuvaana saami Yesu saami podhuvaana saami",
-            "repeat": 1
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "label": "சரணம் 1 (Verse 1)",
-        "lines": [
-          {
-            "tamil": "இயேசு பிறந்ததொரு குடிசையிலே",
-            "english": "Yesu pirandhathoru kudichaiyile",
-            "repeat": 1
-          },
-          {
-            "tamil": "ஏழ சனங்களோட மத்தியிலே",
-            "english": "Aezha sanangaloda matthiyile",
-            "repeat": 1
-          },
-          {
-            "tamil": "நல்லா நெனச்சு பாரு புத்தியிலே - அவர்",
-            "english": "Nallaa nenachchu paaru putthiyile - avar",
-            "repeat": 1
-          },
-          {
-            "tamil": "இருக்காரு ஒன்னோட மனசினிலே",
-            "english": "Irukkaaru onnoda manachinile",
-            "repeat": 1
-          },
-          {
-            "tamil": "சாமி பெத்த சாமி இந்த பூமியிலே மனுசனாக",
-            "english": "Saami pettha saami indha poomiyile manuchanaaga",
-            "repeat": 1
-          },
-          {
-            "tamil": "வந்ததெந்த சேதி எதுக்கு புரியலயா",
-            "english": "Vandhathendha saethi ethukku puriyalayaa",
-            "repeat": 1
-          },
-          {
-            "tamil": "மனுசன மனுசனாக மதிக்கும் வழியைச் சொன்ன",
-            "english": "Manuchana manuchanaaga mathikkum vazhiyaich sonna",
-            "repeat": 1
-          },
-          {
-            "tamil": "மகராசனோட பாத ஒனக்குத் தெரியலயா",
-            "english": "Magaraachanoda paatha onakkuth theriyalayaa",
-            "repeat": 1
-          },
-          {
-            "tamil": "சாமி நம்ம சாமி சாமி இயேசு சாமி",
-            "english": "Saami namma saami saami Yesu saami",
-            "repeat": 1
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "label": "சரணம் 2 (Verse 2)",
-        "lines": [
-          {
-            "tamil": "அடிதடி சண்டையுள்ள பூமியிலே",
-            "english": "Adithadi sandaiyulla poomiyile",
-            "repeat": 1
-          },
-          {
-            "tamil": "அன்பாய் இருக்கச் சொல்லி வந்தவரு",
-            "english": "Anbaay irukkach solli vandhavaru",
-            "repeat": 1
-          },
-          {
-            "tamil": "சொன்னதெல்லாம் சொன்னதோடு நிக்கையிலே",
-            "english": "Sonnathellaam sonnathodu nikkaiyile",
-            "repeat": 1
-          },
-          {
-            "tamil": "சொன்னதெல்லாம் சொன்னபடி செஞ்சவரு",
-            "english": "Sonnathellaam sonnabadi senjavaru",
-            "repeat": 1
-          },
-          {
-            "tamil": "நேசத்தோடு பாசமுடன் நித்தமும் இயேசுவைப்போல்",
-            "english": "Naechatthodu paachamudan nitthamum Yesuvaippol",
-            "repeat": 1
-          },
-          {
-            "tamil": "வாழ வழி அமைத்திட வேணுமய்யா",
-            "english": "Vaazha vazhi amaitthida vaenumayyaa",
-            "repeat": 1
-          },
-          {
-            "tamil": "கள்ளம் கபடம் இல்லாத குழந்தையைப் போலிருந்தால்",
-            "english": "Kallam kabadam illaatha kuzhandhaiyaib polirundhaal",
-            "repeat": 1
-          },
-          {
-            "tamil": "அவர் மனசில் நீதானே முதல்வனய்யா",
-            "english": "Avar manachil neethaane muthalvanayyaa",
-            "repeat": 1
-          },
-          {
-            "tamil": "சாமி நம்ம சாமி சாமி இயேசு சாமி",
-            "english": "Saami namma saami saami Yesu saami",
-            "repeat": 1
-          },
-          {
-            "tamil": "சாமியை நம்பு நம்பு அவர் வரவே தெம்பு தெம்பு",
-            "english": "Saamiyai nampu nampu avar varave thempu thempu",
-            "repeat": 1
-          },
-          {
-            "tamil": "ஏனய்யா வம்பு தும்பு எல்லாம் இங்கே அன்பு அன்பு",
-            "english": "Aenayyaa vampu thumpu ellaam ingke anbu anbu",
-            "repeat": 1
           }
         ]
       }
@@ -2185,203 +2140,6 @@
   },
   {
     "id": 13,
-    "titleTamil": "நட்ட நடு சாமத்துல கொட்டும் பனி வேளயில",
-    "titleEnglish": "Natta Nadu Saamathula Kottum Pani Velaiyila",
-    "category": "Folk Carol / கிராமியம்",
-    "preview": "நட்ட நடு சாமத்துல கொட்டும் பனி வேளயில - ஆண்டவனின் சம்மனச பார்த்தாங்க",
-    "sections": [
-      {
-        "type": "chorus",
-        "label": "பல்லவி (Chorus)",
-        "lines": [
-          {
-            "tamil": "நட்ட நடு சாமத்துல கொட்டும் பனி வேளயில",
-            "english": "Natta nadu saamathula kottum pani velaiyila",
-            "repeat": 1
-          },
-          {
-            "tamil": "ஆண்டவனின் சம்மனச பார்த்தாங்க",
-            "english": "Aandavanin sammanacha paartthaanga",
-            "repeat": 1
-          },
-          {
-            "tamil": "இடையர் பார்த்தாங்க",
-            "english": "Idaiyar paartthaanga",
-            "repeat": 1
-          },
-          {
-            "tamil": "திட்டப்படி தேவமகன் பட்டுப்போன உலகத்திலே",
-            "english": "Thittappadi thaevamagan pattuppona ulagatthile",
-            "repeat": 1
-          },
-          {
-            "tamil": "மொட்டுப்போல மலர்ந்த செய்தி கேட்டாங்க",
-            "english": "Mottuppola malarndha seythi kaettaanga",
-            "repeat": 1
-          },
-          {
-            "tamil": "பாட்டும் கேட்டாங்க",
-            "english": "Paattum kaettaanga",
-            "repeat": 1
-          },
-          {
-            "tamil": "உன்னதத்தில் மகிமை தேவனுக்கு",
-            "english": "Unnathatthil magimai thaevanukku",
-            "repeat": 1
-          },
-          {
-            "tamil": "மண்ணகத்தில் அமைதி மனுசனுக்கு",
-            "english": "Mannagatthil amaithi manuchanukku",
-            "repeat": 1
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "label": "சரணம் 1 (Verse 1)",
-        "lines": [
-          {
-            "tamil": "ஆட்டுக்குட்டிய தூக்கிக்கிட்டு",
-            "english": "Aattukkuttiya thookkikkittu",
-            "repeat": 1
-          },
-          {
-            "tamil": "நெய்யும் பாலும்தான் எடுத்துக்கிட்டு",
-            "english": "Neyyum paalumthaan edutthukkittu",
-            "repeat": 1
-          },
-          {
-            "tamil": "கட்டுச்சோறும் தான் கட்டிக்கிட்டு",
-            "english": "Kattuchchorum thaan kattikkittu",
-            "repeat": 1
-          },
-          {
-            "tamil": "பெத்லஹேம் ஊருக்குப் போனாங்களே",
-            "english": "Pethlahaem oorukkub ponaangale",
-            "repeat": 1
-          },
-          {
-            "tamil": "கொட்டகையில் கிடந்த முன் கட்டிலில்",
-            "english": "Kottagaiyil kidandha mun kattilil",
-            "repeat": 1
-          },
-          {
-            "tamil": "இயேசு பாலகனை எட்டி பார்த்தாங்களே",
-            "english": "Yesu paalaganai etti paartthaangale",
-            "repeat": 1
-          },
-          {
-            "tamil": "விட்டுப் போன சொந்த பந்தமெல்லாம்",
-            "english": "Vittub pona sondha pandhamellaam",
-            "repeat": 1
-          },
-          {
-            "tamil": "சாமி வந்ததுன்னு தொட்டு கும்பிட்டாங்களே",
-            "english": "Saami vandhathunnu thottu kumpittaangale",
-            "repeat": 1
-          },
-          {
-            "tamil": "வாருங்க நீங்களும் வாருங்களே",
-            "english": "Vaarunga neengalum vaarungale",
-            "repeat": 1
-          },
-          {
-            "tamil": "வாழ்விக்கும் பாலனை பாருங்களே",
-            "english": "Vaazhvikkum paalanai paarungale",
-            "repeat": 1
-          },
-          {
-            "tamil": "கூடுங்க ஒன்றாகக் கூடுங்களே",
-            "english": "Koodunga onraagak koodungale",
-            "repeat": 1
-          },
-          {
-            "tamil": "கும்பிட்டு கும்மாளம் போடுங்களே",
-            "english": "Kumpittu kummaalam podungale",
-            "repeat": 1
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "label": "சரணம் 2 (Verse 2)",
-        "lines": [
-          {
-            "tamil": "வானத்தில் விண்மீனைப் பார்த்துக்கிட்டு",
-            "english": "Vaanatthil vinmeenaib paartthukkittu",
-            "repeat": 1
-          },
-          {
-            "tamil": "மெசியா பொறந்தத தெரிஞ்சிக்கிட்டு",
-            "english": "Mechiyaa porandhatha therinjikkittu",
-            "repeat": 1
-          },
-          {
-            "tamil": "ஞானிகள் மூணுபேர் சேர்ந்துக்கிட்டு",
-            "english": "Njaanigal moonubaer saerndhukkittu",
-            "repeat": 1
-          },
-          {
-            "tamil": "விண்மீனு பின்னாடி போனாங்களே",
-            "english": "Vinmeenu pinnaadi ponaangale",
-            "repeat": 1
-          },
-          {
-            "tamil": "ஏழைகளின் சூழ எல்லாருக்கும்",
-            "english": "Aezhaigalin soozha ellaarukkum",
-            "repeat": 1
-          },
-          {
-            "tamil": "ஏழ்மையில் கிடப்பத பார்த்தாங்களே",
-            "english": "Aezhmaiyil kidappatha paartthaangale",
-            "repeat": 1
-          },
-          {
-            "tamil": "எடுத்து வந்த தங்கம் வைரம் தூபம் தந்து",
-            "english": "Edutthu vandha thangam vairam thoobam thandhu",
-            "repeat": 1
-          },
-          {
-            "tamil": "வேந்தனின் பொற்பாதம் பணிந்தாங்களே",
-            "english": "Vaendhanin porbaatham panindhaangale",
-            "repeat": 1
-          },
-          {
-            "tamil": "வாருங்க நீங்களும் வாருங்களே",
-            "english": "Vaarunga neengalum vaarungale",
-            "repeat": 1
-          },
-          {
-            "tamil": "வாழ்த்துகள் சொல்லியே பாடுங்களே",
-            "english": "Vaazhtthugal solliye paadungale",
-            "repeat": 1
-          },
-          {
-            "tamil": "பாருங்க உங்கள பாருங்களே",
-            "english": "Paarunga ungala paarungale",
-            "repeat": 1
-          },
-          {
-            "tamil": "தந்தான தானன்னே பாடுங்களே",
-            "english": "Thandhaana thaananne paadungale",
-            "repeat": 1
-          },
-          {
-            "tamil": "உன்னதத்தில் மகிமை தேவனுக்கே",
-            "english": "Unnathatthil magimai thaevanukke",
-            "repeat": 1
-          },
-          {
-            "tamil": "மண்ணகத்தில் அமைதி மாந்தருக்கு",
-            "english": "Mannagatthil amaithi maandharukku",
-            "repeat": 1
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": 14,
     "titleTamil": "பூ இமைகள் மூடி கண்ணுறங்கும் பாலன் யார்",
     "titleEnglish": "Poo Imaigal Moodi Kannurangum Baalan Yaar",
     "category": "Lullaby / தாலாட்டு",
@@ -2549,7 +2307,7 @@
     ]
   },
   {
-    "id": 15,
+    "id": 14,
     "titleTamil": "பூந்தென்றலே கொஞ்சி பேசவா",
     "titleEnglish": "Poonthendrale Konji Pesavaa",
     "category": "Melody / மெல்லிசை",
@@ -2736,7 +2494,7 @@
     ]
   },
   {
-    "id": 16,
+    "id": 15,
     "titleTamil": "பெத்லகேம் ஊருக்குச் சென்றிடுவோம்",
     "titleEnglish": "Bethlehem Oorukku Sendriduvom",
     "category": "Journey / பயணம்",
@@ -2918,164 +2676,7 @@
     ]
   },
   {
-    "id": 17,
-    "titleTamil": "மார்கழி குளிரில் மன்னவன் பிறந்தார்",
-    "titleEnglish": "Margazhi Kuliril Mannavan Piranthaar",
-    "category": "Birth / பிறப்பு",
-    "preview": "மார்கழி குளிரில் மன்னவன் பிறந்தார் - மகிழ்வினை உலகில் விதைத்திட வந்தார்",
-    "sections": [
-      {
-        "type": "chorus",
-        "label": "பல்லவி (Chorus)",
-        "lines": [
-          {
-            "tamil": "மார்கழி குளிரில் மன்னவன் பிறந்தார்",
-            "english": "Maargazhi kuliril mannavan piranthaar",
-            "repeat": 1
-          },
-          {
-            "tamil": "மகிழ்வினை உலகில் விதைத்திட வந்தார்",
-            "english": "Magizhvinai ulagil vithaitthida vandhaar",
-            "repeat": 1
-          },
-          {
-            "tamil": "புதுப்புது ராகங்களால் பாடலை இசைத்திடுவோம்",
-            "english": "Puthupputhu raagangalaal paadalai ichaitthiduvom",
-            "repeat": 2
-          },
-          {
-            "tamil": "ஏழிசை சுரங்கள் இதயத்தில் இயற்றி வாழ்த்தியே பாடிடுவோம்",
-            "english": "Aezhichai surangal ithayatthil iyatri vaazhtthiye paadiduvom",
-            "repeat": 2
-          },
-          {
-            "tamil": "மார்கழி குளிரில் மன்னவன் பிறந்தார்",
-            "english": "Maargazhi kuliril mannavan piranthaar",
-            "repeat": 1
-          },
-          {
-            "tamil": "மகிழ்வினை உலகில் விதைத்திட வந்தார்",
-            "english": "Magizhvinai ulagil vithaitthida vandhaar",
-            "repeat": 1
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "label": "சரணம் 1 (Verse 1)",
-        "lines": [
-          {
-            "tamil": "வார்த்தை மனுவாகி நம்மில் உயிர்வாழ",
-            "english": "Vaartthai manuvaagi nammil uyirvaazha",
-            "repeat": 1
-          },
-          {
-            "tamil": "திருவுளம் கொண்டார்",
-            "english": "Thiruvulam kondaar",
-            "repeat": 2
-          },
-          {
-            "tamil": "விண்ணின் விடிவெள்ளி மண்ணில் ஒளிவீச",
-            "english": "Vinnin vidivelli mannil oliveecha",
-            "repeat": 1
-          },
-          {
-            "tamil": "மழலையாகவே மலர்ந்தார்",
-            "english": "Mazhalaiyaagave malarndhaar",
-            "repeat": 2
-          },
-          {
-            "tamil": "Happy Christmas Happy Christmas",
-            "english": "Happy Christmas Happy Christmas",
-            "repeat": 1
-          },
-          {
-            "tamil": "Happy Happy Happy Christmas",
-            "english": "Happy Happy Happy Christmas",
-            "repeat": 2
-          },
-          {
-            "tamil": "மார்கழி குளிரில் மன்னவன் பிறந்தார்",
-            "english": "Maargazhi kuliril mannavan piranthaar",
-            "repeat": 1
-          },
-          {
-            "tamil": "மகிழ்வினை உலகில் விதைத்திட வந்தார்",
-            "english": "Magizhvinai ulagil vithaitthida vandhaar",
-            "repeat": 1
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "label": "சரணம் 2 (Verse 2)",
-        "lines": [
-          {
-            "tamil": "தந்தை சித்தமே உலகில் செய்யவே",
-            "english": "Thandhai sitthame ulagil seyyave",
-            "repeat": 1
-          },
-          {
-            "tamil": "இறைமகன் நினைத்தார்",
-            "english": "Iraimagan ninaitthaar",
-            "repeat": 2
-          },
-          {
-            "tamil": "வாழ்வின் வளமான வசந்தம் தினம் வீச",
-            "english": "Vaazhvin valamaana vachandham thinam veecha",
-            "repeat": 1
-          },
-          {
-            "tamil": "தென்றலாகவே தவழ்ந்தார்",
-            "english": "Thenralaagave thavazhndhaar",
-            "repeat": 2
-          },
-          {
-            "tamil": "Happy Christmas Happy Christmas",
-            "english": "Happy Christmas Happy Christmas",
-            "repeat": 1
-          },
-          {
-            "tamil": "Happy Happy Happy Christmas",
-            "english": "Happy Happy Happy Christmas",
-            "repeat": 2
-          },
-          {
-            "tamil": "மார்கழி குளிரில் மன்னவன் பிறந்தார்",
-            "english": "Maargazhi kuliril mannavan piranthaar",
-            "repeat": 1
-          },
-          {
-            "tamil": "மகிழ்வினை உலகில் விதைத்திட வந்தார்",
-            "english": "Magizhvinai ulagil vithaitthida vandhaar",
-            "repeat": 1
-          },
-          {
-            "tamil": "புதுப்புது ராகங்களால் பாடலை இசைத்திடுவோம்",
-            "english": "Puthupputhu raagangalaal paadalai ichaitthiduvom",
-            "repeat": 2
-          },
-          {
-            "tamil": "ஏழிசை சுரங்கள் இதயத்தில் இயற்றி வாழ்த்தியே பாடிடுவோம்",
-            "english": "Aezhichai surangal ithayatthil iyatri vaazhtthiye paadiduvom",
-            "repeat": 2
-          },
-          {
-            "tamil": "மார்கழி குளிரில் மன்னவன் பிறந்தார்",
-            "english": "Maargazhi kuliril mannavan piranthaar",
-            "repeat": 1
-          },
-          {
-            "tamil": "மகிழ்வினை உலகில் விதைத்திட வந்தார்",
-            "english": "Magizhvinai ulagil vithaitthida vandhaar",
-            "repeat": 1
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": 18,
+    "id": 16,
     "titleTamil": "மானுவேலா மானுவேலா மாதயாவர வருக",
     "titleEnglish": "Immanuela Immanuela Maadhayaavara Varuga",
     "category": "Advent / வருகை",
@@ -3197,7 +2798,7 @@
     ]
   },
   {
-    "id": 19,
+    "id": 17,
     "titleTamil": "விண்ணின் வேந்தன் மண்ணில் பிறந்தார்",
     "titleEnglish": "Vinnin Vendhan Mannil Piranthaar",
     "category": "Glory / மகிமை",
@@ -3308,7 +2909,7 @@
     ]
   },
   {
-    "id": 20,
+    "id": 18,
     "titleTamil": "ஹே ஹே... ஹேப்பி கிறிஸ்மஸ்",
     "titleEnglish": "Hey Hey Happy Christmas",
     "category": "Joy / மகிழ்ச்சி",
