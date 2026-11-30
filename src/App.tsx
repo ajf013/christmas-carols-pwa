@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import rawSongs from './data/songs.json';
 import { Song, ViewMode } from './types';
 import { Navbar } from './components/Navbar';
 import { SongList } from './components/SongList';
@@ -12,24 +11,23 @@ import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
 import { runViewTransition, TransitionDirection } from './utils/transitions';
 import { initAnalytics, trackPageView, trackEvent } from './utils/analytics';
-
-const songs: Song[] = rawSongs as Song[];
+import { useCarols } from './hooks/useCarols';
 
 type AppRoute =
   | { view: 'home' }
-  | { view: 'song'; song: Song }
+  | { view: 'song'; songId: number }
   | { view: 'privacy' }
   | { view: 'terms' }
   | { view: 'not-found' };
 
-function parseLocationRoute(pathname: string, hash: string): AppRoute {
+function parseLocationRoute(pathname: string, hash: string, songsList: Song[]): AppRoute {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
 
   // Legacy hash URL support (#song-1)
   if ((cleanPath === '/' || cleanPath === '/index.html') && hash.startsWith('#song-')) {
     const id = Number(hash.replace('#song-', ''));
-    const found = songs.find((s) => s.id === id);
-    return found ? { view: 'song', song: found } : { view: 'not-found' };
+    const found = songsList.find((s) => s.id === id);
+    return found ? { view: 'song', songId: found.id } : { view: 'not-found' };
   }
 
   if (cleanPath === '/' || cleanPath === '/index.html') {
@@ -45,14 +43,16 @@ function parseLocationRoute(pathname: string, hash: string): AppRoute {
   const songMatch = cleanPath.match(/^\/song\/(\d+)$/);
   if (songMatch) {
     const id = Number(songMatch[1]);
-    const found = songs.find((s) => s.id === id);
-    return found ? { view: 'song', song: found } : { view: 'not-found' };
+    const found = songsList.find((s) => s.id === id);
+    return found ? { view: 'song', songId: found.id } : { view: 'not-found' };
   }
 
   return { view: 'not-found' };
 }
 
 export function App() {
+  const { songs, saveStatus, saveError, updateSongAutoSave, resetSaveStatus } = useCarols();
+
   const [showSplash, setShowSplash] = useState<boolean>(() => {
     try {
       return !sessionStorage.getItem('carols_splash_shown');
@@ -62,7 +62,7 @@ export function App() {
   });
 
   const [route, setRoute] = useState<AppRoute>(() =>
-    parseLocationRoute(window.location.pathname, window.location.hash)
+    parseLocationRoute(window.location.pathname, window.location.hash, songs)
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
@@ -116,7 +116,12 @@ export function App() {
 
   const lastSong = useMemo(
     () => (lastSongId ? songs.find((s) => s.id === lastSongId) || null : null),
-    [lastSongId]
+    [lastSongId, songs]
+  );
+
+  const selectedSong = useMemo(
+    () => (route.view === 'song' ? songs.find((s) => s.id === route.songId) || null : null),
+    [route, songs]
   );
 
   const handleDismissSplash = useCallback(() => {
@@ -128,7 +133,6 @@ export function App() {
     }
   }, []);
 
-  // Initialize cookieless analytics when online & consented
   useEffect(() => {
     initAnalytics();
   }, []);
@@ -138,9 +142,9 @@ export function App() {
     let title = 'Christmas Carols Lyrics — Tamil & English Offline Songbook';
     let path = '/';
 
-    if (route.view === 'song') {
-      title = `#${route.song.id} ${route.song.titleEnglish} — Christmas Carols`;
-      path = `/song/${route.song.id}`;
+    if (route.view === 'song' && selectedSong) {
+      title = `#${selectedSong.id} ${selectedSong.titleEnglish} — Christmas Carols`;
+      path = `/song/${selectedSong.id}`;
     } else if (route.view === 'privacy') {
       title = 'Privacy Policy — Christmas Carols';
       path = '/privacy';
@@ -154,7 +158,7 @@ export function App() {
 
     document.title = title;
     trackPageView(path, title);
-  }, [route]);
+  }, [route, selectedSong]);
 
   // PWA Install Prompt Handler
   useEffect(() => {
@@ -203,11 +207,12 @@ export function App() {
   // Browser back/forward handling with Barba-style transition
   useEffect(() => {
     const handlePopState = () => {
-      const next = parseLocationRoute(window.location.pathname, window.location.hash);
+      const next = parseLocationRoute(window.location.pathname, window.location.hash, songs);
       runViewTransition(() => {
         setRoute(next);
       }, next.view === 'home' ? 'back' : 'none');
       if (next.view === 'home') {
+        resetSaveStatus();
         requestAnimationFrame(() => {
           window.scrollTo({ top: directoryScrollYRef.current, behavior: 'auto' });
         });
@@ -215,7 +220,7 @@ export function App() {
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [songs, resetSaveStatus]);
 
   const navigateTo = useCallback(
     (path: string, nextRoute: AppRoute, direction: TransitionDirection = 'none') => {
@@ -229,6 +234,7 @@ export function App() {
           window.history.pushState({}, '', path);
         }
         if (nextRoute.view === 'home') {
+          resetSaveStatus();
           requestAnimationFrame(() => {
             window.scrollTo({ top: directoryScrollYRef.current, behavior: 'auto' });
           });
@@ -237,7 +243,7 @@ export function App() {
         }
       }, direction);
     },
-    [route.view]
+    [route.view, resetSaveStatus]
   );
 
   const handleSelectSong = useCallback(
@@ -248,7 +254,7 @@ export function App() {
       } catch {
         // Ignore storage errors
       }
-      navigateTo(`/song/${song.id}`, { view: 'song', song }, direction);
+      navigateTo(`/song/${song.id}`, { view: 'song', songId: song.id }, direction);
     },
     [navigateTo]
   );
@@ -270,7 +276,6 @@ export function App() {
     });
   }, []);
 
-  // Update Font size
   const handleChangeFontSize = useCallback((delta: number) => {
     setFontSize((prev) => {
       const next = Math.min(30, Math.max(14, prev + delta));
@@ -279,13 +284,11 @@ export function App() {
     });
   }, []);
 
-  // Update View Mode
   const handleChangeViewMode = useCallback((mode: ViewMode) => {
     setViewMode(mode);
     localStorage.setItem('carol_view_mode', mode);
   }, []);
 
-  // Cookie / storage consent handlers
   const handleAcceptAllConsent = useCallback(() => {
     try {
       localStorage.setItem('carol_cookie_consent', 'all');
@@ -305,7 +308,6 @@ export function App() {
     setShowConsent(false);
   }, []);
 
-  // Filtered songs
   const filteredSongs = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
 
@@ -330,44 +332,44 @@ export function App() {
 
       return matchesId || matchesTamilTitle || matchesEnglishTitle || matchesLyrics;
     });
-  }, [searchQuery, showFavoritesOnly, favorites]);
+  }, [songs, searchQuery, showFavoritesOnly, favorites]);
 
-  const selectedSong = route.view === 'song' ? route.song : null;
-
-  // Next and Prev navigation in SongViewer
   const currentSongIndex = useMemo(() => {
     if (!selectedSong) return -1;
     return songs.findIndex((s) => s.id === selectedSong.id);
-  }, [selectedSong]);
+  }, [songs, selectedSong]);
 
   const handleNextSong = useMemo(() => {
     if (currentSongIndex < 0 || currentSongIndex >= songs.length - 1) return undefined;
     const nextSong = songs[currentSongIndex + 1];
     return () => handleSelectSong(nextSong, 'forward');
-  }, [currentSongIndex, handleSelectSong]);
+  }, [songs, currentSongIndex, handleSelectSong]);
 
   const handlePrevSong = useMemo(() => {
     if (currentSongIndex <= 0) return undefined;
     const prevSong = songs[currentSongIndex - 1];
     return () => handleSelectSong(prevSong, 'back');
-  }, [currentSongIndex, handleSelectSong]);
+  }, [songs, currentSongIndex, handleSelectSong]);
 
   return (
     <div className="min-h-screen bg-[#07090F] candlelight-glow text-slate-100 flex flex-col font-['Mukta_Malar',system-ui,sans-serif]">
       {showSplash && <SplashScreen onDismiss={handleDismissSplash} />}
 
-      {route.view === 'song' && (
+      {route.view === 'song' && selectedSong && (
         <SongViewer
-          song={route.song}
+          song={selectedSong}
           onBack={handleBackHome}
           onNextSong={handleNextSong}
           onPrevSong={handlePrevSong}
-          isFavorite={favorites.includes(route.song.id)}
+          isFavorite={favorites.includes(selectedSong.id)}
           onToggleFavorite={(id) => handleToggleFavorite(id)}
           fontSize={fontSize}
           onChangeFontSize={handleChangeFontSize}
           viewMode={viewMode}
           onChangeViewMode={handleChangeViewMode}
+          onUpdateSong={updateSongAutoSave}
+          saveStatus={saveStatus}
+          saveError={saveError}
         />
       )}
 
