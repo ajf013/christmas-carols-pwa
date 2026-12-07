@@ -2799,6 +2799,77 @@
   },
   {
     "id": 17,
+    "titleTamil": "விண்ணவர் இயேசு மண்ணில் பிறந்தார்",
+    "titleEnglish": "Vinnavar Yesu Mannil Piranthaar",
+    "category": "Joy / மகிழ்ச்சி",
+    "preview": "விண்ணவர் இயேசு மண்ணில் பிறந்தார் பாடுங்கள் தாலாட்டு...",
+    "sections": [
+      {
+        "type": "chorus",
+        "label": "பல்லவி (Chorus)",
+        "lines": [
+          {
+            "tamil": "விண்ணவர் இயேசு மண்ணில் பிறந்தார் பாடுங்கள் தாலாட்டு",
+            "english": "Vinnavar Yesu mannil pirandhaar paadungal thaalaattu",
+            "repeat": 1
+          },
+          {
+            "tamil": "மண்ணவர் மகிழ மாபரன் பிறந்தார் பாடுங்கள் தாலாட்டு",
+            "english": "Mannavar magizha maabaran pirandhaar paadungal thaalaattu",
+            "repeat": 1
+          },
+          {
+            "tamil": "அன்பின் வாழ்வு மலர நம்மில் ஒன்று கலந்த பாலனை பாடிடுவோம்",
+            "english": "Anbin vaazhvu malara nammil ondru kalandha baalanai paadiduvom",
+            "repeat": 1
+          },
+          {
+            "tamil": "Happy Christmas ஆஹா",
+            "english": "Happy Christmas aahaa",
+            "repeat": 1
+          },
+          {
+            "tamil": "Happy Christmas கிறிஸ்து பிறப்பின் நல் வாழ்த்துக்கள்",
+            "english": "Happy Christmas Kiristhu pirappin nal vaazhththukkal",
+            "repeat": 1
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "label": "சரணம் 1 (Verse 1)",
+        "lines": [
+          {
+            "tamil": "மனுவான இறைவன் மரியாவின் மகனாய் நம்மோடு குடி கொள்ள வந்தார்",
+            "english": "Manuvaana Iraivan Mariyaavin maganaai nammodu kudi kolla vandhaar",
+            "repeat": 1
+          },
+          {
+            "tamil": "விண் வாழும் தந்தையின் நிறைவான அன்பை நாம் காண நம்மோடு ஒன்றாகினார்",
+            "english": "Vin vaazhum thandhaiyin niraivaana anbai naam kaana nammodu ondraaginaar",
+            "repeat": 1
+          },
+          {
+            "tamil": "அன்பின் வாழ்வு மலர நம்மில் ஒன்று கலந்த பாலனை பாடிடுவோம்",
+            "english": "Anbin vaazhvu malara nammil ondru kalandha baalanai paadiduvom",
+            "repeat": 1
+          },
+          {
+            "tamil": "Happy Christmas ஆஹா",
+            "english": "Happy Christmas aahaa",
+            "repeat": 1
+          },
+          {
+            "tamil": "Happy Christmas கிறிஸ்து பிறப்பின் நல் வாழ்த்துக்கள்",
+            "english": "Happy Christmas Kiristhu pirappin nal vaazhththukkal",
+            "repeat": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
     "titleTamil": "விண்ணின் வேந்தன் மண்ணில் பிறந்தார்",
     "titleEnglish": "Vinnin Vendhan Mannil Piranthaar",
     "category": "Glory / மகிமை",
@@ -2909,7 +2980,7 @@
     ]
   },
   {
-    "id": 18,
+    "id": 19,
     "titleTamil": "ஹே ஹே... ஹேப்பி கிறிஸ்மஸ்",
     "titleEnglish": "Hey Hey Happy Christmas",
     "category": "Joy / மகிழ்ச்சி",

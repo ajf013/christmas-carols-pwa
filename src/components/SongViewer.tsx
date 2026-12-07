@@ -9,14 +9,13 @@ import {
   Sparkles,
   Pencil,
   Check,
-  Plus,
-  Trash2,
   CloudOff,
   Loader2,
 } from 'lucide-react';
 import { Song, ViewMode } from '../types';
 import { useAutoScroll } from '../hooks/useAutoScroll';
 import { SaveStatus } from '../hooks/useCarols';
+import { sectionsToWholeText, wholeTextToSections } from '../utils/lyricsEditor';
 
 interface SongViewerProps {
   song: Song;
@@ -58,6 +57,8 @@ export const SongViewer: React.FC<SongViewerProps> = ({
   const [pulsingIdx, setPulsingIdx] = useState<number | null>(null);
   const [starPulsing, setStarPulsing] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [draftTamil, setDraftTamil] = useState('');
+  const [draftEnglish, setDraftEnglish] = useState('');
 
   // #2 Anchored speed popover state
   const [speedPopoverOpen, setSpeedPopoverOpen] = useState(false);
@@ -84,10 +85,13 @@ export const SongViewer: React.FC<SongViewerProps> = ({
 
   const handleToggleEdit = () => {
     if (isEditing) {
-      onUpdateSong(song, true);
+      const parsedSections = wholeTextToSections(draftTamil, draftEnglish, song.sections);
+      onUpdateSong({ ...song, sections: parsedSections }, true);
       setIsEditing(false);
     } else {
       stopScrolling();
+      setDraftTamil(sectionsToWholeText(song.sections, 'tamil'));
+      setDraftEnglish(sectionsToWholeText(song.sections, 'english'));
       setIsEditing(true);
     }
   };
@@ -96,39 +100,11 @@ export const SongViewer: React.FC<SongViewerProps> = ({
     onUpdateSong({ ...song, [field]: value });
   };
 
-  const updateLine = (
-    sIdx: number,
-    lIdx: number,
-    field: 'tamil' | 'english' | 'repeat',
-    value: string | number
-  ) => {
-    const nextSections = song.sections.map((sec, si) => {
-      if (si !== sIdx) return sec;
-      return {
-        ...sec,
-        lines: sec.lines.map((line, li) =>
-          li === lIdx ? { ...line, [field]: value } : line
-        ),
-      };
-    });
-    onUpdateSong({ ...song, sections: nextSections });
-  };
-
-  const addLine = (sIdx: number) => {
-    const nextSections = song.sections.map((sec, si) =>
-      si === sIdx
-        ? { ...sec, lines: [...sec.lines, { tamil: '', english: '', repeat: 1 }] }
-        : sec
-    );
-    onUpdateSong({ ...song, sections: nextSections });
-  };
-
-  const removeLine = (sIdx: number, lIdx: number) => {
-    const nextSections = song.sections.map((sec, si) => {
-      if (si !== sIdx || sec.lines.length <= 1) return sec;
-      return { ...sec, lines: sec.lines.filter((_, li) => li !== lIdx) };
-    });
-    onUpdateSong({ ...song, sections: nextSections });
+  const handleWholeLyricsChange = (nextTamil: string, nextEnglish: string) => {
+    setDraftTamil(nextTamil);
+    setDraftEnglish(nextEnglish);
+    const parsedSections = wholeTextToSections(nextTamil, nextEnglish, song.sections);
+    onUpdateSong({ ...song, sections: parsedSections });
   };
 
   // #10 Pulse once when active Spotlight verse changes
@@ -406,69 +382,102 @@ export const SongViewer: React.FC<SongViewerProps> = ({
         }}
         className="max-w-3xl mx-auto w-full px-4 sm:px-6 pt-5 flex-1 animate-content-enter"
       >
-        {/* Auto-Save Status & Title Editor Banner when Editing */}
-        {isEditing && (
-          <div className="mb-4 p-4 sm:p-5 rounded-2xl spotlight-active space-y-3 font-sans">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#E2B867]">
-                Editing Public Songbook
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium">
-                {saveStatus === 'saving' && (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 text-[#E2B867] animate-spin" />
-                    <span className="text-[#E2B867]">Auto-saving...</span>
-                  </>
-                )}
-                {saveStatus === 'saved' && (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-300">Saved for all users</span>
-                  </>
-                )}
-                {saveStatus === 'offline' && (
-                  <>
-                    <CloudOff className="w-3.5 h-3.5 text-amber-300" />
-                    <span className="text-amber-200">Offline — saved locally</span>
-                  </>
-                )}
-                {saveStatus === 'error' && (
-                  <span className="text-rose-300">Save failed: {saveError || 'Check DB permissions'}</span>
-                )}
-                {saveStatus === 'idle' && (
-                  <span className="text-slate-300">Changes auto-save</span>
-                )}
-              </span>
-            </div>
+        {/* Whole-Song Lyrics Editor Mode */}
+        {isEditing ? (
+          <div className="space-y-4 font-sans">
+            <div className="p-4 sm:p-6 rounded-2xl spotlight-active space-y-4">
+              <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#E2B867]">
+                  Edit Whole Song Lyrics
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium">
+                  {saveStatus === 'saving' && (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 text-[#E2B867] animate-spin" />
+                      <span className="text-[#E2B867]">Auto-saving...</span>
+                    </>
+                  )}
+                  {saveStatus === 'saved' && (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-emerald-300">Saved for all users</span>
+                    </>
+                  )}
+                  {saveStatus === 'offline' && (
+                    <>
+                      <CloudOff className="w-3.5 h-3.5 text-amber-300" />
+                      <span className="text-amber-200">Offline — saved locally</span>
+                    </>
+                  )}
+                  {saveStatus === 'error' && (
+                    <span className="text-rose-300">
+                      Save failed: {saveError || 'Check DB permissions'}
+                    </span>
+                  )}
+                  {saveStatus === 'idle' && (
+                    <span className="text-slate-300">Changes auto-save</span>
+                  )}
+                </span>
+              </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] text-slate-300 mb-1">Tamil Title</label>
+                  <input
+                    type="text"
+                    value={song.titleTamil}
+                    onChange={(e) => updateTitle('titleTamil', e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] text-slate-300 mb-1">English Title</label>
+                  <input
+                    type="text"
+                    value={song.titleEnglish}
+                    onChange={(e) => updateTitle('titleEnglish', e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-[#E2B867] focus:outline-none focus:border-[#D4AF37]"
+                  />
+                </div>
+              </div>
+
               <div>
-                <label className="block text-[11px] text-slate-300 mb-1">Tamil Title</label>
-                <input
-                  type="text"
-                  value={song.titleTamil}
-                  onChange={(e) => updateTitle('titleTamil', e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                <label className="block text-xs font-semibold text-white mb-1.5">
+                  Tamil Lyrics (Whole Song)
+                </label>
+                <textarea
+                  value={draftTamil}
+                  onChange={(e) => handleWholeLyricsChange(e.target.value, draftEnglish)}
+                  rows={14}
+                  placeholder="Paste or edit the full Tamil song here..."
+                  className="w-full p-3.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm sm:text-base text-white leading-relaxed focus:outline-none focus:border-[#D4AF37] resize-y"
                 />
               </div>
+
               <div>
-                <label className="block text-[11px] text-slate-300 mb-1">English Title</label>
-                <input
-                  type="text"
-                  value={song.titleEnglish}
-                  onChange={(e) => updateTitle('titleEnglish', e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-[#E2B867] focus:outline-none focus:border-[#D4AF37]"
+                <label className="block text-xs font-semibold text-[#E2B867] mb-1.5">
+                  English Transliteration (Whole Song)
+                </label>
+                <textarea
+                  value={draftEnglish}
+                  onChange={(e) => handleWholeLyricsChange(draftTamil, e.target.value)}
+                  rows={14}
+                  placeholder="Paste or edit the full English transliteration here..."
+                  className="w-full p-3.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-[#E2B867] leading-relaxed focus:outline-none focus:border-[#D4AF37] resize-y"
                 />
               </div>
+
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                Tip: Separate Chorus &amp; Verses with a blank line or <code className="text-[#E2B867]">[Section]</code> header. Add <code className="text-[#E2B867]">(2x)</code> at the end of a line for repeats.
+              </p>
             </div>
           </div>
-        )}
-
+        ) : (
         <div className="space-y-4">
           {song.sections.map((section, sIdx) => {
             const isChorus = section.type === 'chorus';
-            const isFocused = isEditing || !spotlightEnabled || activeSectionIdx === sIdx;
-            const shouldPulse = !isEditing && pulsingIdx === sIdx;
+            const isFocused = !spotlightEnabled || activeSectionIdx === sIdx;
+            const shouldPulse = pulsingIdx === sIdx;
 
             return (
               <div
@@ -477,9 +486,9 @@ export const SongViewer: React.FC<SongViewerProps> = ({
                   sectionRefs.current[sIdx] = el;
                 }}
                 data-section-idx={sIdx}
-                onClick={() => !isEditing && spotlightEnabled && focusSection(sIdx)}
+                onClick={() => spotlightEnabled && focusSection(sIdx)}
                 className={`p-4 sm:p-6 rounded-2xl transition-all duration-300 ${
-                  !isEditing && spotlightEnabled ? 'cursor-pointer active:scale-[0.995]' : ''
+                  spotlightEnabled ? 'cursor-pointer active:scale-[0.995]' : ''
                 } ${shouldPulse ? 'animate-pulse-once' : ''} ${
                   isFocused
                     ? isChorus || spotlightEnabled
@@ -506,114 +515,57 @@ export const SongViewer: React.FC<SongViewerProps> = ({
                   )}
                 </div>
 
-                {/* Lyrics Lines (Read Mode vs Inline Auto-Save Edit Mode) */}
-                {isEditing ? (
-                  <div className="space-y-3 font-sans">
-                    {section.lines.map((line, lIdx) => (
-                      <div
-                        key={lIdx}
-                        className="p-3 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2"
-                      >
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="text"
-                            value={line.tamil}
-                            onChange={(e) => updateLine(sIdx, lIdx, 'tamil', e.target.value)}
-                            placeholder="Tamil line..."
-                            className="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
-                          />
-                          <select
-                            value={line.repeat || 1}
-                            onChange={(e) => updateLine(sIdx, lIdx, 'repeat', Number(e.target.value))}
-                            aria-label="Repeat count"
-                            className="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-xs text-[#E2B867] font-semibold focus:outline-none focus:border-[#D4AF37]"
-                          >
-                            {[1, 2, 3, 4].map((n) => (
-                              <option key={n} value={n}>
-                                {n}x
-                              </option>
-                            ))}
-                          </select>
-                          {section.lines.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={() => removeLine(sIdx, lIdx)}
-                              className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-rose-400 btn-press"
-                              aria-label="Remove line"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                {/* Lyrics Lines */}
+                <div
+                  className="space-y-3.5 lyrics-pretty"
+                  style={{
+                    fontSize: `${fontSize}px`,
+                    lineHeight: dynamicLineHeight,
+                  }}
+                >
+                  {section.lines.map((line, lIdx) => (
+                    <div key={lIdx} className="space-y-1">
+                      {(viewMode === 'tamil' || viewMode === 'both') && (
+                        <p
+                          className={`font-semibold tracking-wide ${
+                            isFocused ? 'text-white' : 'text-slate-200'
+                          }`}
+                        >
+                          {line.tamil}
+                          {line.repeat && line.repeat > 1 && (
+                            <span className="ml-2.5 text-xs font-sans px-2 py-0.5 rounded-md bg-slate-800 text-[#E2B867] border border-slate-700/60 font-semibold inline-block align-middle tabular-numbers">
+                              {line.repeat}x
+                            </span>
                           )}
-                        </div>
-                        <input
-                          type="text"
-                          value={line.english}
-                          onChange={(e) => updateLine(sIdx, lIdx, 'english', e.target.value)}
-                          placeholder="English transliteration..."
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-xs text-[#E2B867] focus:outline-none focus:border-[#D4AF37]"
-                        />
-                      </div>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={() => addLine(sIdx)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-[#E2B867] border border-slate-700/70 btn-press"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Add Line</span>
-                    </button>
-                  </div>
-                ) : (
-                  <div
-                    className="space-y-3.5 lyrics-pretty"
-                    style={{
-                      fontSize: `${fontSize}px`,
-                      lineHeight: dynamicLineHeight,
-                    }}
-                  >
-                    {section.lines.map((line, lIdx) => (
-                      <div key={lIdx} className="space-y-1">
-                        {(viewMode === 'tamil' || viewMode === 'both') && (
-                          <p
-                            className={`font-semibold tracking-wide ${
-                              isFocused ? 'text-white' : 'text-slate-200'
-                            }`}
-                          >
-                            {line.tamil}
-                            {line.repeat && line.repeat > 1 && (
-                              <span className="ml-2.5 text-xs font-sans px-2 py-0.5 rounded-md bg-slate-800 text-[#E2B867] border border-slate-700/60 font-semibold inline-block align-middle tabular-numbers">
-                                {line.repeat}x
-                              </span>
-                            )}
-                          </p>
-                        )}
+                        </p>
+                      )}
 
-                        {(viewMode === 'english' || viewMode === 'both') && (
-                          <p
-                            className={`font-sans tracking-wide ${
-                              viewMode === 'both'
-                                ? 'text-[#E2B867] text-[0.88em] font-medium'
-                                : isFocused
-                                ? 'text-white font-semibold'
-                                : 'text-slate-200'
-                            }`}
-                          >
-                            {line.english}
-                            {viewMode === 'english' && line.repeat && line.repeat > 1 && (
-                              <span className="ml-2.5 text-xs font-sans px-2 py-0.5 rounded-md bg-slate-800 text-[#E2B867] border border-slate-700/60 font-semibold inline-block align-middle tabular-numbers">
-                                {line.repeat}x
-                              </span>
-                            )}
-                          </p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
+                      {(viewMode === 'english' || viewMode === 'both') && (
+                        <p
+                          className={`font-sans tracking-wide ${
+                            viewMode === 'both'
+                              ? 'text-[#E2B867] text-[0.88em] font-medium'
+                              : isFocused
+                              ? 'text-white font-semibold'
+                              : 'text-slate-200'
+                          }`}
+                        >
+                          {line.english}
+                          {viewMode === 'english' && line.repeat && line.repeat > 1 && (
+                            <span className="ml-2.5 text-xs font-sans px-2 py-0.5 rounded-md bg-slate-800 text-[#E2B867] border border-slate-700/60 font-semibold inline-block align-middle tabular-numbers">
+                              {line.repeat}x
+                            </span>
+                          )}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             );
           })}
         </div>
+        )}
       </main>
 
       {/* #8 Reveal Floating Pill Dock from bottom edge */}
